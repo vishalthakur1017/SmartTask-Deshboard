@@ -1,0 +1,272 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --card-bg: #ffffff;
+    --card-border: rgba(0,0,0,0.05);
+    --input-bg: #ffffff;
+    --input-border: #e2e8f0;
+    --input-text: #0f172a;
+}
+
+[data-theme="dark"] {
+    --primary-color: #6366f1;
+    --primary-hover: #818cf8;
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --card-bg: #1e293b;
+    --card-border: rgba(255,255,255,0.05);
+    --input-bg: #0f172a;
+    --input-border: #334155;
+    --input-text: #f8fafc;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+.transition-bg {
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Cards & Layout */
+.sleek-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border) !important;
+    border-radius: 1rem;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.sleek-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+}
+
+[data-theme="dark"] .sleek-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+}
+
+/* Inputs */
+.form-control, .form-select {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--input-text);
+    border-radius: 0.5rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+}
+
+.form-floating > label {
+    color: #64748b;
+}
+[data-theme="dark"] .form-floating > label {
+    color: #94a3b8;
+}
+[data-theme="dark"] .form-control::placeholder {
+    color: #64748b;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.glow-btn {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.glow-btn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+.glow-btn-success {
+    background-color: #10b981;
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    color: white;
+}
+
+.glow-btn-success:hover {
+    background-color: #059669;
+    border-color: #059669;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    transform: translateY(-1px);
+    color: white;
+}
+
+.hover-bg-danger-subtle:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Tasks */
+.task-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.task-item:hover {
+    border-color: var(--primary-color);
+    transform: translateX(4px);
+}
+
+.task-item.completed {
+    opacity: 0.7;
+    background-color: rgba(0,0,0,0.02);
+}
+[data-theme="dark"] .task-item.completed {
+    background-color: rgba(255,255,255,0.02);
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #94a3b8 !important;
+}
+
+.priority-high { border-left: 4px solid #ef4444; }
+.priority-medium { border-left: 4px solid #f59e0b; }
+.priority-low { border-left: 4px solid #3b82f6; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Theme Toggle */
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--input-border);
+}
+.theme-btn:hover {
+    background-color: var(--input-bg);
+    color: var(--primary-color);
+}
+.navbar-theme-btn {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    border-color: rgba(255,255,255,0.2);
+}
+.navbar-theme-btn:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+/* Navbar */
+.smooth-nav {
+    transition: background-color 0.3s;
+}
+[data-theme="dark"] .bg-primary {
+    background-color: #1e293b !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Modal Fix */
+[data-theme="dark"] .modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+[data-theme="dark"] .theme-btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+[data-theme="dark"] .text-dark-emphasis {
+    color: var(--text-color) !important;
+}
+[data-theme="dark"] .text-muted {
+    color: #94a3b8 !important;
+}
+[data-theme="dark"] .bg-white {
+    background-color: var(--card-bg) !important;
+}
+[data-theme="dark"] .list-group-item {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+[data-theme="dark"] .btn-outline-secondary {
+    color: #cbd5e1;
+    border-color: #475569;
+}
+[data-theme="dark"] .btn-outline-secondary:hover {
+    background-color: #334155;
+    color: white;
+}
+[data-theme="dark"] .input-group-text {
+    background-color: var(--card-bg) !important;
+    border-color: var(--input-border) !important;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
+    border: 2px solid #cbd5e1;
+    border-radius: 4px;
+    appearance: none;
+    outline: none;
+    transition: all 0.2s;
+    position: relative;
+    background-color: var(--input-bg);
+}
+[data-theme="dark"] .custom-checkbox {
+    border-color: #475569;
+}
+.custom-checkbox:checked {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+.custom-checkbox:checked::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: white;
+    font-size: 0.75rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+/* Toast Dark Mode */
+[data-theme="dark"] .toast {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--card-border);
+}
+
+.bg-light {
+    background-color: var(--bg-color) !important;
+}
